@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+ 
+[project]
+name = "mycalc"
+version = "0.1.0"
+description = "一个用于教学的示例计算包"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "杨凤怡20", email = "2788858570@qq.com" }]
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.0",
+]
+ 
+# 开发期才需要的依赖，正式运行时不安装
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1.0",
+]
+ 
+[project.scripts]
+# 注册命令行入口，安装后可直接执行 mycalc
+mycalc = "mycalc.cli:main"
+ 
+[tool.setuptools.packages.find]
+where = ["src"]
+ 
+[tool.ruff]
+line-length = 100
+target-version = "py39"
